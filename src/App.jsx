@@ -6,6 +6,10 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
+import Profile from "./pages/Profile"
+import Leaderboard  from "./pages/Leaderboard"
+import MatchHistory from "./pages/MatchHistory"
+
 import { connectSocket, disconnectSocket } from "./socket/socket";
 import Lobby from "./pages/rooms/Lobby";
 import RoomDetails from "./pages/rooms/RoomDetails";
@@ -45,6 +49,21 @@ function App() {
           path="/dashboard"
           element={user ? <div className="plain-page"><Dashboard user={user} /></div> : <Navigate to="/sign-in" />}
         />
+          <Route
+           path="/leaderboard"
+          element={user ? <Leaderboard /> : <Navigate to="/sign-in" /> }/>
+    <Route
+        path="/profile/:id"
+        element={
+          user ? <Profile /> : <Navigate to="/sign-in" />
+        }
+      />
+<Route
+  path="/match-history"
+  element={
+    user ? <MatchHistory user={user} /> : <Navigate to="/sign-in" />
+  }
+/>
         <Route path="/lobby" element={user ? <Lobby user={user} /> : <Navigate to="/sign-in" />} />
         <Route path="/create-room" element={user ? <Lobby user={user} startCreating /> : <Navigate to="/sign-in" />} />
         <Route path="/room/:code" element={user ? <RoomDetails user={user} /> : <Navigate to="/sign-in" />} />
